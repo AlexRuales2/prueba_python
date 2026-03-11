@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="content-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h4 mb-1">Productos y categorías relacionados</h1>
+        <p class="text-secondary mb-0">Esta vista muestra la consistencia relacional de MySQL entre la tabla producto y la tabla categoria.</p>
+      </div>
+      <span class="badge text-bg-light">{{ productos|length }} relaciones</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>ID producto</th>
+            <th>Producto</th>
+            <th>Marca</th>
+            <th>Precio</th>
+            <th>ID categoría</th>
+            <th>Categoría</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for producto in productos %}
+            <tr>
+              <td>{{ producto.idproducto }}</td>
+              <td>{{ producto.producto }}</td>
+              <td>{{ producto.marca }}</td>
+              <td>${{ '%.2f'|format(producto.precio|float) }}</td>
+              <td>{{ producto.idcategoria }}</td>
+              <td>{{ producto.categoria }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center text-secondary py-4">No hay datos relacionados para mostrar.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

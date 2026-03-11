@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero-card p-4 p-lg-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge badge-soft rounded-pill mb-3">Proyecto Flask + MySQL + MongoDB</span>
+        <h1 class="display-6 fw-semibold mb-3">CRUD sincronizado para categorías y productos</h1>
+        <p class="mb-0 text-secondary">Desde aquí puede registrar categorías, crear productos ligados a una categoría, revisar la relación consistente en MySQL y verificar que la colección producto de MongoDB quede actualizada al mismo tiempo.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-4">
+            <div class="metric-box">
+              <small class="text-muted">Categorías</small>
+              <strong>{{ resumen.categorias }}</strong>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="metric-box">
+              <small class="text-muted">Productos MySQL</small>
+              <strong>{{ resumen.productos_mysql }}</strong>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="metric-box">
+              <small class="text-muted">Productos Mongo</small>
+              <strong>{{ resumen.productos_mongo }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-3">
+      <div class="content-card p-4 h-100">
+        <h2 class="section-title">1. Categorías</h2>
+        <p class="text-secondary">Registre y edite las categorías que luego aparecerán en la lista desplegable del formulario de productos.</p>
+        <a class="btn btn-primary" href="{{ url_for('productos_c.ver_categorias') }}">Administrar categorías</a>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="content-card p-4 h-100">
+        <h2 class="section-title">2. Productos</h2>
+        <p class="text-secondary">Cada alta, edición o eliminación impacta MySQL y MongoDB con validación de existencia en ambas bases.</p>
+        <a class="btn btn-primary" href="{{ url_for('productos_c.ver_productos') }}">Administrar productos</a>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="content-card p-4 h-100">
+        <h2 class="section-title">3. Relación</h2>
+        <p class="text-secondary">Visualice productos y categorías correctamente relacionados para comprobar consistencia.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('productos_c.ver_relaciones') }}">Ver relación</a>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="content-card p-4 h-100">
+        <h2 class="section-title">4. MongoDB</h2>
+        <p class="text-secondary">Consulte el contenido de la colección producto en la base de datos mercancia.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('productos_c.ver_productos_mongo') }}">Ver colección</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

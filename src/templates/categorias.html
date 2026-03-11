@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="content-card p-4">
+        <h1 class="h4 mb-3">{{ 'Editar categoría' if categoria_editar else 'Nueva categoría' }}</h1>
+        <form method="post" action="{{ url_for('productos_c.guardar_categoria') }}">
+          <input type="hidden" name="idcategoria" value="{{ categoria_editar.idcategoria if categoria_editar else '' }}">
+          <div class="mb-3">
+            <label class="form-label" for="categoria">Nombre</label>
+            <input class="form-control" id="categoria" name="categoria" value="{{ categoria_editar.categoria if categoria_editar else '' }}" required>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">{{ 'Actualizar' if categoria_editar else 'Guardar' }}</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('productos_c.ver_categorias') }}">Limpiar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="content-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 mb-0">Listado de categorías</h2>
+          <span class="badge text-bg-light">{{ categorias|length }} registros</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Categoría</th>
+                <th class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for categoria in categorias %}
+                <tr>
+                  <td>{{ categoria.idcategoria }}</td>
+                  <td>{{ categoria.categoria }}</td>
+                  <td>
+                    <div class="d-flex justify-content-end gap-2">
+                      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('productos_c.ver_categorias', editar=categoria.idcategoria) }}">Editar</a>
+                      <form method="post" action="{{ url_for('productos_c.eliminar_categoria', categoria_id=categoria.idcategoria) }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('¿Eliminar esta categoría?')">Eliminar</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td colspan="3" class="text-center text-secondary py-4">Todavía no hay categorías registradas.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

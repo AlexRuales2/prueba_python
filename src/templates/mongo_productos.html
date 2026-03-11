@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="content-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <h1 class="h4 mb-1">Colección producto en MongoDB</h1>
+        <p class="text-secondary mb-0">Los registros de esta tabla se sincronizan desde el CRUD principal de productos.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('productos_c.ver_productos') }}">Ir al CRUD de productos</a>
+    </div>
+  </div>
+
+  <div class="content-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 mb-0">Documentos sincronizados</h2>
+      <span class="badge text-bg-light">{{ productos_mongo|length }} documentos</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>URL Imagen</th>
+            <th>Descripción</th>
+            <th>Fecha Subida</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for producto in productos_mongo %}
+            <tr>
+              <td><strong>{{ producto.producto }}</strong></td>
+              <td>
+                {% if producto.get('imagen_url') %}
+                  <a class="btn btn-sm btn-info" href="{{ producto.imagen_url }}" target="_blank" rel="noopener">🔗 Ver URL</a>
+                {% else %}
+                  <span class="text-muted">Sin URL</span>
+                {% endif %}
+              </td>
+              <td>{{ producto.get('descripcion') or '—' }}</td>
+              <td>
+                {% if producto.get('fecha_subida') %}
+                  {{ producto.fecha_subida.strftime('%Y-%m-%d %H:%M:%S') if producto.fecha_subida.strftime else producto.fecha_subida }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="4" class="text-center text-secondary py-4">La colección producto todavía no tiene datos sincronizados.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
